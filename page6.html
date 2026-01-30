@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Surprises 🎁</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: url("bg5.png") no-repeat center center fixed;
+  background-size: cover;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page {
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  text-align: center;
+  padding-top: 50px;
+  position: relative;
+}
+
+/* 📝 TOP TEXT */
+.title {
+  font-family: 'Chewy', cursive;
+  font-size: 3.8rem;                 /* ⬆️ bigger */
+  color: #e94b6a;
+  animation: slideDown 1.2s ease forwards;
+}
+
+/* 🚪 DOOR */
+.door-wrapper {
+  position: relative;
+  margin-top: 60px;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.door {
+  width: 240px;                      /* ⬆️ bigger */
+  animation: popIn 0.9s ease forwards;
+  position: relative;
+  z-index: 2;
+}
+
+/* ✨ SPARKLE (OVER THE DOOR) */
+.sparkle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;                      /* scaled with door */
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    transform: translateY(-80px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 📱 MOBILE */
+@media (max-width: 600px) {
+  .title {
+    font-size: 2.8rem;
+  }
+
+  .door {
+    width: 190px;
+  }
+
+  .sparkle {
+    width: 220px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <!-- Top text -->
+  <div class="title">Surprises for my kuchu puchu</div>
+
+  <!-- Door + sparkle -->
+  <div class="door-wrapper" onclick="openDoor()">
+    <img src="sparkle.gif" class="sparkle" id="sparkle" alt="sparkle">
+    <img src="door.png" class="door" alt="door">
+  </div>
+
+</div>
+
+<script>
+function openDoor() {
+  const sparkle = document.getElementById("sparkle");
+
+  // Show sparkle on door click
+  sparkle.style.opacity = "1";
+
+  // Navigate after sparkle starts
+  setTimeout(() => {
+    window.location.href = "page7.html";
+  }, 900);
+}
+</script>
+
+</body>
+</html>

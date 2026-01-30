@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: url("bg9.png") no-repeat center center fixed;
+  background-size: cover;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-dim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45); /* dim strength */
+  z-index: -1;
+}
+
+.page {
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🎥 VIDEO CONTAINER */
+.videos {
+  width: 90%;
+  display: flex;
+  gap: 100px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🎥 DEFAULT VIDEO STYLE */
+video {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* 👈 LEFT VIDEO ONLY (smaller) */
+.video-left {
+  max-width: 280px;
+}
+
+/* ❤️ LOVE BUTTON */
+.love-btn {
+  margin-top: 30px;
+  padding: 14px 44px;
+  font-family: 'Chewy', cursive;
+  font-size: 1.8rem;
+  color: #fff;
+  background: #8b3a3a;
+  border: none;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.love-btn:hover {
+  transform: scale(1.08);
+  background: #a44a4a;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .videos {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  video {
+    max-width: 90%;
+  }
+
+  .video-left {
+    max-width: 85%;
+  }
+
+  .love-btn {
+    font-size: 1.5rem;
+    padding: 12px 36px;
+  }
+}
+</style>
+</head>
+
+<body>
+    <div class="bg-dim"></div>
+
+
+<div class="page">
+
+  <!-- Videos -->
+  <div class="videos">
+    <video id="video1" class="video-left" controls playsinline>
+      <source src="video4.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <video id="video2" controls playsinline>
+      <source src="video5.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- Button -->
+  <button class="love-btn" onclick="goBack()">love</button>
+
+</div>
+
+<!-- <script>
+const videos = document.querySelectorAll("video");
+
+/* Unmute & play on tap (mobile-safe) */
+videos.forEach(video => {
+  video.addEventListener("click", () => {
+    video.muted = false;
+    video.play();
+  });
+}); -->
+
+<script>
+const video = document.getElementById("letterVideo");
+
+/* Unmute ONLY when video is clicked */
+video.addEventListener("click", () => {
+  video.muted = false;
+  video.play();
+});
+
+
+
+
+/* Back to page 7 */
+function goBack() {
+  window.location.href = "page7.html";
+}
+</script>
+
+</body>
+</html>

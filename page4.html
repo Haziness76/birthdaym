@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A Letter 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: url("bg4.png") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main layout */
+.wrapper {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  padding: 40px 20px;
+}
+
+/* ✉️ Letter section */
+.letter-section {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  animation: slideLeft 1.2s ease forwards;
+}
+
+.letter {
+  width: 460px;
+  max-width: 95%;
+}
+
+/* 🕯️ Stamp overlay (moved UP) */
+.stamp-wrapper {
+  position: absolute;
+  bottom: 70px; /* ⬅️ moved up from before */
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  cursor: pointer;
+}
+
+.stamp {
+  width: 90px;
+  transition: transform 0.2s ease;
+}
+
+.stamp-wrapper:hover .stamp {
+  transform: scale(1.1);
+}
+
+.love-text {
+  font-family: 'Chewy', cursive;
+  font-size: 1.4rem;
+  margin-top: 4px;
+  color: #5a1414; /* wax stamp red */
+}
+
+/* 🎥 Video section */
+.video-section {
+  flex: 1;
+  animation: slideRight 1.2s ease forwards;
+}
+
+.video-section video {
+  width: 100%;
+  max-width: 460px;
+  border-radius: 12px;
+  display: block;
+  cursor: pointer;
+}
+
+/* Animations */
+@keyframes slideLeft {
+  from { transform: translateX(-120px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideRight {
+  from { transform: translateX(120px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+/* 📱 Mobile */
+@media (max-width: 768px) {
+  .wrapper {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .letter {
+    width: 360px;
+  }
+
+  .video-section video {
+    max-width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- ✉️ Letter with stamp -->
+  <div class="letter-section">
+    <img src="letter.png" alt="Letter" class="letter">
+
+    <!-- Stamp = NEXT PAGE -->
+    <div class="stamp-wrapper" onclick="location.href='page5.html'">
+      <img src="stamp.png" alt="Stamp" class="stamp">
+      <div class="love-text">love you</div>
+    </div>
+  </div>
+
+  <!-- 🎥 Video (click to unmute) -->
+  <div class="video-section">
+    <video id="letterVideo" autoplay muted loop playsinline>
+      <source src="video1.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+</div>
+
+<script>
+const video = document.getElementById("letterVideo");
+
+/* Unmute ONLY when video is clicked */
+video.addEventListener("click", () => {
+  video.muted = false;
+  video.play();
+});
+</script>
+
+</body>
+</html>

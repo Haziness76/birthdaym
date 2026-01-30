@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Always Us 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;              /* ⬅️ lock height */
+  overflow: hidden;           /* ⬅️ no scrolling */
+  background: url("bg4.png") no-repeat center center fixed;
+  background-size: cover;
+}
+
+.page {
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  margin: auto;
+  padding: 30px 20px;         /* ⬅️ tighter padding */
+  position: relative;
+}
+
+/* LEFT PERSON IMAGE */
+.person {
+  position: absolute;
+  top: 70px;
+  left: 25px;
+  width: 140px;               /* ⬅️ slightly smaller */
+  height: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+  animation: slideInLeft 1.2s ease forwards;
+}
+
+.person img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* MAIN TEXT */
+.text {
+  max-width: 720px;           /* ⬅️ tighter width */
+  margin: 0 auto;
+  font-family: 'Chewy', cursive;
+  color: #7b1e1e;
+  font-size: 1.25rem;         /* ⬅️ slightly smaller */
+  line-height: 1.5;
+  text-align: center;
+  white-space: pre-line;
+}
+
+/* RIGHT IMAGES */
+.right-top,
+.right-bottom {
+  position: absolute;
+  right: 25px;
+  width: 190px;
+  opacity: 0;
+  animation: slideInRight 1.2s ease forwards;
+}
+
+.right-top {
+  top: 55px;
+  animation-delay: 0.4s;
+}
+
+.right-bottom {
+  bottom: 55px;
+  animation-delay: 0.6s;
+}
+
+
+.right-top { top: 55px; }
+.right-bottom { bottom: 55px; }
+
+/* ❤️ CHARACTER + RIBBON STACK */
+.character-stack {
+  position: absolute;
+  left: 25px;
+  bottom: 25px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Character */
+.character {
+  width: 110px;
+  display: block;
+  margin: 0 auto;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+/* Ribbon wrapper (text overlays ribbon) */
+.ribbon-wrapper {
+  position: relative;
+  width: 140px;
+  margin: -10px auto 0;
+}
+
+.ribbon {
+  width: 100%;
+  display: block;
+}
+
+/* LOVE YOU ON RIBBON */
+.ribbon-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  font-family: 'Chewy', cursive;
+  color: #ffffff;
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+
+/* Animations */
+@keyframes slideInLeft {
+  from { transform: translateX(-120px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(120px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  body {
+    overflow-y: auto;   /* allow scroll only on small screens */
+  }
+
+  .person,
+  .character-stack,
+  .right-top,
+  .right-bottom {
+    position: relative;
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: auto;
+    margin: 15px auto;
+    display: block;
+  }
+
+  .text {
+    font-size: 1.15rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <!-- Person image -->
+  <div class="person">
+    <img src="person.png" alt="You">
+  </div>
+
+  <!-- Right decorations -->
+  <img src="IMG_20250817_171128-removebg-preview.png" class="right-top" alt="">
+  <img src="Videoshot_20250811_141238-removebg-preview.png" class="right-bottom" alt="">
+
+  <!-- Main text -->
+  <div class="text">
+Aur ek saal badi ho gayi na...
+Kitni jaldi sab kuch beet gaya. College life bas khatam hone ko hai.
+20 saal ki thi jab tu mujhe mili thi, 3 saal paal pos ke bada kiya hai maine,
+hats off to me
+
+Abhi bhi yaad hai mujhe jab tu pehli baar mere saath trip par gayi thi, bilkul shy.
+Poore trip mein shayad ek-do baar hi baat ki hogi.
+Aur aaj dekho, ek ghanta bina baat kiye reh jao toh poori duniya idhar–udhar kar deti hai
+
+Kitna kuch hum dono ne saath mein experience kiya hai,
+kitne log aaye, kitne gaye, kitne ups & downs, aur itne jhagde…
+jis din jhagda na ho, woh din suna–suna lagta hai
+
+You are the best friendship jo mujhe college se aur meri life se mili hai.
+Your friendship has healed me and made me what I am in so many ways.
+Aise hi haste muskurate mere saath rehna
+
+Wishing you a very loving birthday
+  </div>
+
+  <!-- Character button -->
+  <div class="character-stack" onclick="location.href='page6.html'">
+    <img src="character.png" class="character" alt="Character">
+    <div class="ribbon-wrapper">
+      <img src="ribbon.png" class="ribbon" alt="Ribbon">
+      <div class="ribbon-text">love you</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

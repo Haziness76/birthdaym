@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birthday Question 🎂</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Schoolbell&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+
+      /* Background image only */
+      background: url("bg1.png") no-repeat center center fixed;
+      background-size: cover;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .content {
+      width: 100%;
+      max-width: 900px;     /* ⬅️ wide like Canva */
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    /* Girl image */
+    .girl {
+      width: 260px;         /* ⬅️ MUCH bigger */
+      border-radius: 28px;
+      margin: 0 auto 30px;
+      animation: popDown 1s ease forwards;
+      opacity: 0;
+    }
+
+    /* Question */
+    h1 {
+      font-family: 'Schoolbell', cursive;
+      color: #ff5fa2;
+      font-size: 3rem;      /* ⬅️ big bold question */
+      margin: 10px 0 50px;
+      animation: slideUp 1.2s ease forwards;
+      opacity: 0;
+      animation-delay: 0.4s;
+      line-height: 1.15;
+    }
+
+    /* Buttons */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 60px;            /* ⬅️ spaced like Canva */
+      animation: fadeIn 1s ease forwards;
+      opacity: 0;
+      animation-delay: 1s;
+    }
+
+    .btn {
+      font-family: 'Chewy', cursive;
+      background: #c77dff;
+      color: white;
+      text-decoration: none;
+      padding: 22px 70px;   /* ⬅️ BIG buttons */
+      border-radius: 999px;
+      font-size: 2rem;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.12);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.3);
+    }
+
+    /* Animations */
+    @keyframes popDown {
+      0% {
+        transform: translateY(-160px) scale(0.85);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      0% {
+        transform: translateY(80px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Mobile scaling */
+    @media (max-width: 600px) {
+      .girl {
+        width: 200px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .btn {
+        font-size: 1.5rem;
+        padding: 18px 54px;
+      }
+
+      .buttons {
+        gap: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content">
+    <img src="IMG_20250917_221815-removebg-preview.png" alt="Girl" class="girl" />
+
+    <h1>I think it's your birthday today, right?</h1>
+
+    <div class="buttons">
+      <a href="page2.html" class="btn">Yes</a>
+      <a href="page3.html" class="btn">No</a>
+    </div>
+  </div>
+
+</body>
+</html>

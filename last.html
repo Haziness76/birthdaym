@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<!-- Pacifico font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #ff66c4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page {
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  position: relative;
+}
+
+/* 🎉 HAPPY BIRTHDAY TEXT */
+.text {
+  position: absolute;
+  left: 8%;
+  top: 45%;
+  transform: translateY(-50%);
+  font-family: 'Pacifico', cursive;
+  font-size: 4.6rem;
+  color: white;
+  white-space: nowrap;
+}
+
+/* 🎈 BALLOON FLOATING */
+.balloon {
+  position: absolute;
+  top: 10%;
+  right: 37%;
+  width: 250px;
+  animation: floatBalloon 3.5s ease-in-out infinite;
+}
+
+/* 🎂 CAKE BUTTON */
+.cake {
+  position: absolute;
+  right: 1%;
+  bottom: 1%;
+  width: 350px;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.cake:hover {
+  transform: scale(1.08);
+}
+
+/* Balloon floating animation */
+@keyframes floatBalloon {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .text {
+    font-size: 3.2rem;
+    left: 6%;
+  }
+
+  .balloon {
+    width: 140px;
+    right: 20%;
+  }
+
+  .cake {
+    width: 170px;
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <!-- Writing text -->
+  <div class="text" id="typeText"></div>
+
+  <!-- Balloon -->
+  <img src="ballon.png" class="balloon" alt="Balloon">
+
+  <!-- Cake button -->
+  <img src="cake.png" class="cake" alt="Cake" onclick="goHome()">
+
+</div>
+
+<script>
+/* Writing animation */
+const message = "happy birthday";
+let index = 0;
+const speed = 150;
+
+function typeText() {
+  if (index < message.length) {
+    document.getElementById("typeText").innerHTML += message.charAt(index);
+    index++;
+    setTimeout(typeText, speed);
+  }
+}
+
+typeText();
+
+/* Go back to index */
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

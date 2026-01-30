@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tadaaa 🎁</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: url("bb9.jpg") no-repeat center center fixed;
+  background-size: cover;
+  
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-dim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45); /* dim strength */
+  z-index: -1;
+}
+
+
+.page {
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  position: relative;
+  text-align: center;
+  padding-top: 40px;
+}
+
+/* 👤 PERSON IMAGE (NOT ROUND) */
+.person {
+  width: 140px;
+  margin: 0 auto;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.person img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ✍️ TADAAA TYPING */
+.tada {
+  font-family: 'Chewy', cursive;
+  font-size: 2.6rem;
+  color: #4da3ff;
+  margin-top: 10px;
+  min-height: 3rem;
+}
+
+/* 🐰 CHARACTER BUTTON */
+.character {
+  margin-top: 40px; /* moved lower */
+  cursor: pointer;
+}
+
+.character img {
+  width: 120px;
+}
+
+.love-text {
+  font-family: 'Chewy', cursive;
+  color: #b32626;
+  font-size: 1.3rem;
+  margin-top: 6px;
+}
+
+/* 🎁 GIFT BOXES */
+.gifts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gift {
+  position: absolute;
+  width: 340px;
+  cursor: pointer;
+  pointer-events: auto;
+  animation:
+    scrapbook 0.8s ease forwards,
+    gentleShake 2.8s ease-in-out infinite;
+}
+
+.gift:hover {
+  transform: scale(1.1);
+}
+
+/* Positions */
+.g1 { top: 120px; left: 120px; animation-delay: 0.2s, 1s; }
+.g2 { top: 120px; right: 120px; animation-delay: 0.4s, 1.3s; }
+.g3 { bottom: 120px; left: 120px; animation-delay: 0.6s, 1.6s; }
+.g4 { bottom: 120px; right: 120px; animation-delay: 0.8s, 1.9s; }
+
+/* Animations */
+@keyframes breathe {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes scrapbook {
+  from {
+    transform: scale(0) rotate(-10deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes gentleShake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(3px); }
+  50% { transform: translateX(0); }
+  75% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .gift {
+    width: 100px;
+  }
+
+  .g1 { top: 90px; left: 40px; }
+  .g2 { top: 90px; right: 40px; }
+  .g3 { bottom: 90px; left: 40px; }
+  .g4 { bottom: 90px; right: 40px; }
+
+  .tada {
+    font-size: 2.2rem;
+  }
+
+  .person {
+    width: 160px;
+  }
+}
+</style>
+</head>
+
+<body>
+ <div class="bg-dim"></div>
+<div class="page">
+
+  <!-- Gift boxes -->
+  <div class="gifts">
+    <img src="box1.png" class="gift g1" onclick="location.href='gift1.html'">
+    <img src="box2.png" class="gift g2" onclick="location.href='gift2.html'">
+    <img src="box3.png" class="gift g3" onclick="location.href='gift3.html'">
+    <img src="box4.png" class="gift g4" onclick="location.href='gift4.html'">
+  </div>
+
+  <!-- Center content -->
+  <div class="person">
+    <img src="person1.png" alt="Person">
+  </div>
+
+  <div class="tada" id="tadaText"></div>
+
+  <div class="character" onclick="location.href='last.html'">
+    <img src="character.png" alt="Character">
+    <div class="love-text">love you</div>
+  </div>
+
+</div>
+
+<script>
+/* Letter-by-letter typing */
+const text = "tadaaa....";
+let index = 0;
+const speed = 140;
+
+function typeText() {
+  if (index < text.length) {
+    document.getElementById("tadaText").innerHTML += text.charAt(index);
+    index++;
+    setTimeout(typeText, speed);
+  }
+}
+
+typeText();
+</script>
+
+</body>
+</html>
